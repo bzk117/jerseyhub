@@ -172,6 +172,24 @@ function card(item,kind){
  const isSportLogo=kind==="sports"&&["NBA","NFL","Football américain","Football Americain","MLB","NHL","Rugby","Sports gaéliques","Rugby Union","Rugby League"].includes(displayName);
  const visual=kind==="national"?(nationalFlag||`<img class="category-visual" src="${categoryPhotoMap["equipes-nationales"]}" alt="Équipe nationale ${displayName}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`):nbaTeamLogo||clubLeagueVisual(item.name,false)||(imageKey?`<img class="category-visual${isSportLogo?" category-logo":""}" src="${categoryPhotoMap[imageKey]||("assets/categories/"+imageKey+".svg")}" alt="${isSportLogo?"Logo "+displayName:""}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:`<span class="emoji">${emoji}</span>`);
  div.innerHTML=`<div class="category-art art-${visualKey}">${visual}</div><div class="category-info"><h3>${displayName}</h3><p>${item.desc||item.group||"Découvrir les modèles"}</p></div>`;
+ if(kind==="shoes" && SHOE_BRANDS.some(b=>b.name===item.name)){
+  const art=div.querySelector(".category-art");
+  const key=item.name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const logo=typeof JH_SHOE_LOGOS!=="undefined"?JH_SHOE_LOGOS[key]:null;
+  art.classList.add("shoe-brand-art");
+  art.replaceChildren();
+  if(logo){
+   const img=document.createElement("img");
+   img.src=logo.trim().startsWith("<svg")?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(logo):logo;
+   img.alt="Logo "+item.name;
+   img.loading="lazy";
+   art.append(img);
+  }else{
+   const label=document.createElement("span");
+   label.textContent=item.name;
+   art.append(label);
+  }
+ }
  // Navigation attachée directement à chaque carte, sans délégation globale.
  div.addEventListener("click",()=>{
   if(kind==="lego"){window.location.href="lego.html";return}

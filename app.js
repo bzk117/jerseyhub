@@ -180,7 +180,7 @@ function card(item,kind){
   art.replaceChildren();
   if(logo){
    const img=document.createElement("img");
-   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(logo);
+   img.src=logo.trim().startsWith("<svg")?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(logo):logo;
    img.alt="Logo "+item.name;
    img.loading="lazy";
    art.append(img);

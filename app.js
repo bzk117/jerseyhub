@@ -116,6 +116,65 @@ function sportsCategoryItems(){return [...OTHER_SPORTS.filter(x=>slug(x.name)!==
 function lifestyleCategories(){return LIFESTYLE.filter(c=>!/(lego|construction)/i.test(c.name))}
 function allLifestyle(){return lifestyleCategories().flatMap(c=>[{name:c.name,emoji:c.emoji,desc:c.desc,kind:"lifestyle"},...c.items.map(name=>({name,flag:c.emoji,group:c.name,kind:"lifestyle"}))])}
 function allClubs(){return CLUB_LEAGUES.flatMap(l=>l.items.map(name=>({name,flag:"⚽",group:l.name,kind:"clubs"})))}
+// Navigation proposée : les catégories ne constituent pas une promesse de stock.
+const JH_SHOE_MODEL_GROUPS={
+ "Nike": "Air Max Plus TN|Air Max 90|Air Max 95|Air Max 97|Air Max 98|Air Max 270|Air Max DN|Air Max DN8|Air Max Scorpion|Vapormax|P-6000|Shox TL|Shox R4|Air Force 1|Pegasus|Vomero|Quest",
+ "Air Jordan": "Jordan 1|Jordan 3|Jordan 4|Jordan 5|Jordan 11",
+ "Adidas": "Samba|Gazelle|Campus|Superstar|Adizero|Forum|Rapid Court|Terrex|Hyperboost",
+ "New Balance": "530|550|574|9060|2002R|1906R",
+ "Puma": "Speedcat|Suede|Palermo",
+ "On": "Cloud|Cloudmonster|Cloudsurfer",
+ "Salomon": "XT-6|XT-4|Speedcross",
+ "Asics": "GEL-Kayano|GEL-NYC|GEL-1130|GEL-Nimbus",
+ "Hoka": "Clifton|Bondi|Speedgoat",
+ "Brooks": "Glycerin Max|Glycerin|Ghost|Adrenaline GTS",
+ "Mizuno": "Wave Rider|Wave Prophecy",
+ "Altra": "Timp 5 BOA|Lone Peak|Torin",
+ "Keen": "Uneek|Newport",
+ "Timberland": "6-Inch|Euro Sprint",
+ "UGG": "Classic|Tasman|Tazz",
+ "Birkenstock": "Boston|London|Arizona",
+ "Crocs": "Classic Clog|Echo",
+ "Converse": "Chuck Taylor|Chuck 70|Run Star",
+ "Vans": "Old Skool|Authentic|Sk8-Hi",
+ "Veja": "V-10|Campo|Esplar",
+ "Golden Goose": "Super-Star|Ball Star",
+ "BAPE": "Bapesta|Sk8 Sta",
+ "Yeezy": "350|500|700|Slide|Foam Runner",
+ "Off-White": "Out of Office|Odsy",
+ "Balenciaga": "Track|Runner|3XL|Pocket|Jet|Radar|D'Orsay",
+ "Alexander McQueen": "Oversized Sneaker|Tread Slick",
+ "Maison Margiela": "Replica|Tabi",
+ "Rick Owens": "Ramones|Geobasket",
+ "Lanvin": "Curb|DBB1",
+ "Amiri": "MA-1|Skel Top",
+ "Gucci": "Ace|Rhyton|Screener",
+ "Louis Vuitton": "LV Trainer|LV Skate",
+ "Prada": "America's Cup|Cloudbust",
+ "Bottega Veneta": "Orbit|Stretch",
+ "Zegna": "Triple Stitch",
+ "The Row": "Sneakers|Slides",
+ "Dior": "B23|B30|B57",
+ "Fendi": "Flow|Match",
+ "Versace": "Chain Reaction|Trigreca",
+ "Ferragamo": "Sneakers|Mocassins",
+ "Dr. Martens": "1460|1461|Jadon",
+ "Vibram": "FiveFingers",
+ "Alo": "Recovery Mode",
+ "Under Armour": "Curry|HOVR",
+ "Arc’teryx": "Norvan|Vertex",
+ "Kobe": "Kobe 4|Kobe 5|Kobe 6|Kobe 8",
+ "Mihara Yasuhiro": "Peterson|Hank|Baker",
+ "Loewe": "Ballet Runner 2.0|Flow Runner",
+ "NOCTA": "Hot Step|Glide",
+ "Mercurial": "Vapor|Superfly"
+};
+function shoeModels(brand,products){
+ const models=new Set((JH_SHOE_MODEL_GROUPS[brand]||"").split("|").filter(Boolean));
+ products.forEach(p=>{if(typeof p.model==="string"&&p.model.trim())models.add(p.model.trim());});
+ models.add("Autres modèles");
+ return [...models];
+}
 function sideGroup(label,items,kind){
  const box=document.createElement("div");box.className="side-group";
  const h=document.createElement("h3");h.textContent=label;box.append(h);
@@ -194,7 +253,7 @@ function card(item,kind){
  div.addEventListener("click",()=>{
   if(kind==="lego"){window.location.href="lego.html";return}
   if(div.dataset.jhView){openView(div.dataset.jhView);return}
-  openGroup(kind,item.name);
+  openGroup(kind,kind==="shoe-model"?div.dataset.jhName:item.name);
  });
  div.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();div.click()}};
  return div;
@@ -452,6 +511,29 @@ async function openGroup(kind,name){
  rememberNavigation();
  catalogPageHistory=[];
  currentView=kind;currentGroup=name;
+ if(kind==="shoes"||kind==="shoe-model"){
+  const [brand,model]=kind==="shoe-model"?JSON.parse(name):[name,null];
+  const products=allCatalogProducts.filter(p=>p.category==="shoes"&&p.group===brand);
+  const models=shoeModels(brand,products);
+  grid.innerHTML="";grid.hidden=false;$("#emptyState").hidden=true;
+  const pager=$("#catalogPagination");if(pager)pager.innerHTML="";
+  if(!model){
+   setHeading("MARQUE DE CHAUSSURES",brand,"Accueil / Chaussures / "+brand);
+   models.forEach(m=>{
+    const el=card({name:m,emoji:"👟",desc:"Catalogue en préparation"},"shoe-model");
+    el.dataset.jhName=JSON.stringify([brand,m]);
+    grid.append(el);
+   });
+   $("#resultCount").textContent=models.length+" catégories de modèles";
+  }else{
+   setHeading(brand,model,"Accueil / Chaussures / "+brand+" / "+model);
+   const matches=products.filter(isReadyForCatalog).filter(p=>model==="Autres modèles"?(!p.model||!models.includes(p.model)):p.model===model);
+   renderPagedProducts(matches);
+   if(!matches.length)showConstructionState("Catalogue en préparation","Les photos, coloris et pointures seront ajoutés après vérification.");
+   $("#resultCount").textContent=matches.length?matches.length+" modèle(s)":"";
+  }
+  return;
+ }
  if(kind==="sports" && name==="Rugby"){
   setHeading("RUGBY","Choisis une discipline","Accueil / Autres sports / Rugby");
   grid.innerHTML="";grid.hidden=false;$("#emptyState").hidden=true;

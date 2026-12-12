@@ -41465,7 +41465,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41486,7 +41486,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41504,7 +41504,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41522,7 +41522,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41543,7 +41543,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41561,7 +41561,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41579,7 +41579,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41597,7 +41597,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41616,7 +41616,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41634,7 +41634,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41652,7 +41652,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41670,7 +41670,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41687,7 +41687,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41705,7 +41705,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -41722,7 +41722,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SILDE",
+    "model": "Slide",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43710,7 +43710,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "AIR MAX 1",
+    "model": "Air Max 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43731,7 +43731,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "AIR MAX 1",
+    "model": "Air Max 1",
     "pricePending": true,
     "availabilityPending": true
   },

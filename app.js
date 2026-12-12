@@ -259,6 +259,13 @@ function card(item,kind){
  return div;
 }
 function isReadyForCatalog(p){
+ if(p.category==="shoes" && p.shoePreview===true){
+  return Boolean(p.name && p.declaredSizes &&
+   Array.isArray(p.images) && p.images.length &&
+   p.images.every(url=>typeof url==="string" &&
+    url.startsWith("https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/")));
+ }
+
  // Les maillots NBA importés ont été autorisés à la publication avec tailles et photos,
  // même si leur validation adulte/fournisseur reste à effectuer.
  const imageOk = typeof p.image === "string" && (/^https?:\/\//i.test(p.image) || /^assets\/equipes-nationales\//.test(p.image));
@@ -325,7 +332,239 @@ if(!document.getElementById('jh-stock-styles')){
  stockStyle.textContent='.jh-stock-badge{display:inline-flex;align-items:center;margin:7px 0;padding:6px 10px;border-radius:6px;background:#6d2020;color:#fff;font-size:11px;font-weight:900;letter-spacing:.7px}.jh-stock-warning{margin:12px 0;padding:12px;border:1px solid #a33;background:#351414;color:#ffbaba;border-radius:8px;font-weight:800}.jh-open-hint{display:block;margin-top:8px;color:#c9a84c}';
  document.head.appendChild(stockStyle);
 }
+// JH_SHOES_V404
+function jhShoeSizeValid(p,size){
+ const raw = String(p.declaredSizes).trim();
+ const value = String(size).trim();
+
+ if(!/^\d+(?:\.[05])?$/.test(value)) return false;
+
+ const range = raw.match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
+
+ if(range){
+  const n = Number(value);
+  return n >= Number(range[1]) &&
+         n <= Number(range[2]);
+ }
+
+ return raw.split(";").some(
+  s => s.trim().replace(/^EU\s+/i,"") === value
+ );
+}
+
+function jhShoePreview(p){
+ // JH_SHOES_V407
+ document.querySelectorAll("dialog[data-jh-shoe-dialog]").forEach(old=>{
+  if(old.open)old.close();
+  old.remove();
+ });
+
+ const dialog = document.createElement("dialog");
+ dialog.dataset.jhShoeDialog = p.id;
+
+ const closeShoeDialog = ()=>{
+  if(dialog.open)dialog.close();
+  dialog.remove();
+ };
+
+ dialog.style.cssText =
+  "width:min(92vw,850px);max-height:90vh;" +
+  "overflow:auto;background:#151515;color:white;" +
+  "border:1px solid #d4af37;border-radius:16px;padding:20px";
+
+ const close = document.createElement("button");
+ close.textContent = "Fermer ×";
+ close.type = "button";
+ close.style.cssText =
+  "float:right;padding:10px;cursor:pointer";
+ close.onclick = closeShoeDialog;
+
+ const title = document.createElement("h2");
+ title.textContent = p.name;
+
+ const img = document.createElement("img");
+ img.src = p.images[0];
+ img.alt = p.name;
+ img.style.cssText =
+  "display:block;width:100%;height:min(45vh,420px);" +
+  "object-fit:contain;background:white;border-radius:10px";
+
+ const thumbs = document.createElement("div");
+ thumbs.style.cssText =
+  "display:flex;gap:8px;flex-wrap:wrap;margin:15px 0";
+
+ p.images.forEach((url,i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label","Photo "+(i+1));
+
+  const t = document.createElement("img");
+  t.src = url;
+  t.alt = "";
+  t.style.cssText =
+   "width:75px;height:75px;object-fit:contain";
+
+  b.append(t);
+  b.onclick = () => img.src = url;
+  thumbs.append(b);
+ });
+
+ const sizes = document.createElement("p");
+ sizes.textContent =
+  "Pointures EU declarees : " + p.declaredSizes;
+
+ const notice = document.createElement("p");
+ notice.textContent =
+  "Catalogue en preparation - commandes non activees.";
+
+ const ref = document.createElement("small");
+ ref.textContent = p.id;
+
+
+ const form = document.createElement("form");
+ form.style.cssText = "display:grid;gap:12px;margin:18px 0";
+
+ const label = document.createElement("label");
+ label.textContent = "Pointure EU souhaitee";
+ label.htmlFor = "jh-shoe-size";
+
+ const raw = String(p.declaredSizes).trim();
+ const range = raw.match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
+
+ let select;
+
+ if(range){
+  select = document.createElement("input");
+  select.type = "number";
+  select.min = range[1];
+  select.max = range[2];
+  select.step = "0.5";
+  select.placeholder = "Indiquez votre pointure";
+ }else{
+  select = document.createElement("select");
+
+  const empty = document.createElement("option");
+  empty.value = "";
+  empty.textContent = "Choisir ma pointure";
+  select.append(empty);
+
+  raw.split(";").forEach(s => {
+   const option = document.createElement("option");
+   option.value = s.trim().replace(/^EU\s+/i,"");
+   option.textContent = s.trim();
+   select.append(option);
+  });
+ }
+
+ select.id = "jh-shoe-size";
+ select.required = true;
+ select.style.cssText =
+  "padding:12px;background:#222;color:white;border:1px solid #777;border-radius:8px";
+
+ const qtyLabel = document.createElement("label");
+ qtyLabel.textContent = "Quantite";
+ qtyLabel.htmlFor = "jh-shoe-quantity";
+
+ const qty = document.createElement("select");
+ qty.id = "jh-shoe-quantity";
+
+ for(let n=1;n<=10;n++){
+  const option = document.createElement("option");
+  option.value = String(n);
+  option.textContent = String(n);
+  qty.append(option);
+ }
+
+ qty.style.cssText = select.style.cssText;
+
+ const add = document.createElement("button");
+ add.type = "submit";
+ add.id = "jh-shoe-add";
+ add.textContent = "Ajouter au panier";
+ add.style.cssText =
+  "padding:15px;background:#f4bd22;color:#111;font-weight:bold;border:0;border-radius:8px;cursor:pointer";
+
+ notice.textContent =
+  "Prix et disponibilite de la pointure a confirmer avant validation de la commande.";
+
+ form.append(label,select,qtyLabel,qty,notice,add);
+
+ form.onsubmit = e => {
+
+  e.preventDefault();
+
+  if(!jhShoeSizeValid(p,select.value)){
+   alert("Veuillez indiquer une pointure valide.");
+   return;
+  }
+
+  try{
+   window.JerseyHubAddShoe(
+    p,select.value,Number(qty.value)
+   );
+   closeShoeDialog();
+  }catch(error){
+   alert(error.message);
+  }
+ };
+
+ dialog.append(close,title,img,thumbs,sizes,form,ref);
+
+ document.body.append(dialog);
+
+ dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+ dialog.showModal();
+}
+
+function jhShoeCard(p){
+ const div = document.createElement("article");
+ div.className = "product-card";
+ div.tabIndex = 0;
+ div.setAttribute("role","button");
+ div.dataset.jhShoe = p.id;
+
+ const art = document.createElement("div");
+ art.className = "product-art";
+
+ const img = document.createElement("img");
+ img.className = "product-card-image";
+ img.src = p.image;
+ img.alt = p.name;
+ img.loading = "lazy";
+ img.decoding = "async";
+ art.append(img);
+
+ const info = document.createElement("div");
+ info.className = "product-info";
+
+ const h = document.createElement("h3");
+ h.textContent = p.name;
+
+ const sizes = document.createElement("p");
+ sizes.textContent = "EU : " + p.declaredSizes;
+
+ const hint = document.createElement("small");
+ hint.className = "jh-open-hint";
+ hint.textContent = "Voir les photos et les pointures";
+
+ info.append(h,sizes,hint);
+ div.append(art,info);
+
+ div.onclick = () => jhShoePreview(p);
+ div.onkeydown = e => {
+  if(e.key === "Enter" || e.key === " "){
+   e.preventDefault();
+   div.click();
+  }
+ };
+
+ return div;
+}
+
+
 function productCard(p){
+ if(p.category==="shoes" && p.shoePreview===true) return jhShoeCard(p);
+
  const div=document.createElement('article');div.className='product-card';div.setAttribute('aria-label',(isOutOfStock(p)?'Indisponible : ':'Choisir ')+p.name);
  const out=isOutOfStock(p);
  if(out){div.classList.add('is-out-of-stock');div.setAttribute('aria-disabled','true');}
@@ -520,7 +759,17 @@ async function openGroup(kind,name){
   if(!model){
    setHeading("MARQUE DE CHAUSSURES",brand,"Accueil / Chaussures / "+brand);
    models.forEach(m=>{
-    const el=card({name:m,emoji:"👟",desc:"Catalogue en préparation"},"shoe-model");
+    const count=products.filter(isReadyForCatalog).filter(
+     p=>m==="Autres modèles"
+      ?(!p.model||!models.includes(p.model))
+      :p.model===m
+    ).length;
+
+    const el=card({
+     name:m,
+     emoji:"👟",
+     desc:count?count+" variante(s) disponible(s) au catalogue":"Catalogue en préparation"
+    },"shoe-model");
     el.dataset.jhName=JSON.stringify([brand,m]);
     grid.append(el);
    });
@@ -721,7 +970,7 @@ $("#mobileMenu").onclick=()=>{const menu=$(".main-nav"),open=!menu.classList.con
  const isNbaItem=item=>String(item.league||"").toUpperCase()==="NBA" ||
   (String(item.category||"").toLowerCase()==="sports" && typeof SPORT_TEAM_GROUPS!=="undefined" && Array.isArray(SPORT_TEAM_GROUPS.NBA) && SPORT_TEAM_GROUPS.NBA.includes(item.team));
  const jerseyUnitPrice=item=>{
-  if(String(item.category||"").toLowerCase()==="lego"||isNbaItem(item))return null;
+  if(["lego","shoes"].includes(String(item.category||"").toLowerCase())||isNbaItem(item))return null;
   const hasPatch=(Array.isArray(item.patchSelections)&&item.patchSelections.length>0)||(Array.isArray(item.patches)&&item.patches.length>0);
   const hasFlocking=["Nom et numéro du joueur","Nom et numéro d’une légende","Nom et numéro personnalisés"].includes(item.personalization);
   return (hasPatch||hasFlocking)?30:25;
@@ -736,10 +985,31 @@ $("#mobileMenu").onclick=()=>{const menu=$(".main-nav"),open=!menu.classList.con
   cart=read();dialog.dataset.mode="cart";
   const rows=cart.map((x,i)=>{const unitPrice=jerseyUnitPrice(x);return '<div class="jh-cart-row"><div><b>'+esc(x.name)+'</b><small>'+esc([x.season,x.kitType,x.version].filter(Boolean).join(" · "))+(x.season||x.kitType||x.version?" · ":"")+'Taille : '+(x.sizeAudience?(x.sizeAudience==="kids"?"Enfant ":"Adulte "):"")+esc(x.size)+' · Qté : '+esc(x.quantity)+'</small><small>Patch(s) : '+esc((x.patches||[]).join(", ")||"Aucun")+'</small><small>Personnalisation : '+esc(x.personalization||"Aucune")+(x.player?" — "+esc(x.player):"")+(x.customName?" — "+esc(x.customName):"")+(x.customNumber?" #"+esc(x.customNumber):"")+'</small>'+(isNbaItem(x)?"":unitPrice===null?'<small>Prix communiqué séparément</small>':'<small><b>'+unitPrice+' € / maillot</b> · Frais de port compris</small>')+'</div><button class="jh-remove" data-remove="'+i+'" type="button">Supprimer</button></div>'}).join("");
   const jerseyTotal=cart.reduce((sum,item)=>{const unit=jerseyUnitPrice(item);return sum+(unit===null?0:unit*(Number(item.quantity)||1))},0);
-  const priceSummary=cart.some(item=>jerseyUnitPrice(item)!==null)?'<p class="jh-option-summary"><b>Sous-total des maillots : '+jerseyTotal+' €</b><br>Frais de port compris. Les articles LEGO, s’il y en a, sont tarifés séparément.</p>':'';
+  const priceSummary=cart.some(item=>jerseyUnitPrice(item)!==null)?'<p class="jh-option-summary"><b>Sous-total des maillots : '+jerseyTotal+' €</b><br>Frais de port compris. Les chaussures et les articles LEGO sont tarifés séparément.</p>':'';
   open('<h2>Mon panier ('+cart.length+')</h2>'+(rows||'<p>Votre panier est vide pour le moment.</p>')+priceSummary+'<div class="jh-actions"><button class="jh-secondary" id="jh-continue">Continuer mes achats</button><button class="jh-primary" id="jh-checkout" '+(!cart.length?'disabled':'')+'>Continuer vers Mon compte</button></div>');
   dialog.dataset.mode="cart";
-  dialog.querySelector("#jh-continue").onclick=close;
+
+  dialog.querySelectorAll(".jh-cart-row").forEach((row,index)=>{
+   const item=cart[index];
+   if(!item||item.category!=="shoes")return;
+
+   const content=row.firstElementChild;
+   content.querySelectorAll("small").forEach(el=>{
+    if(/^(Patch|Personnalisation)/i.test(el.textContent))
+     el.remove();
+    else if(el.textContent.startsWith("Taille :"))
+     el.textContent=el.textContent.replace("Taille :","Pointure :");
+   });
+
+   if(item.image){
+    const img=document.createElement("img");
+    img.src=item.image;
+    img.alt=item.name;
+    img.style.cssText="display:block;width:110px;height:90px;object-fit:contain;background:white;border-radius:8px;margin-bottom:8px";
+    content.prepend(img);
+   }
+  });
+dialog.querySelector("#jh-continue").onclick=close;
   dialog.querySelector("#jh-checkout").onclick=()=>{location.href="compte.html?checkout=1"};
   dialog.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{const next=read();next.splice(Number(b.dataset.remove),1);write(next)});
  }
@@ -961,6 +1231,50 @@ const teamCurrentKey=Object.keys(window.JH_TEAM_PLAYER_ROSTERS||{}).find(key=>no
    write(next);close();showCart();
   };
  }
+ // JH_SHOES_V405
+window.JerseyHubAddShoe = function(p,size,quantity){
+  if(!p || p.category !== "shoes" || !p.shoePreview)
+   throw new Error("Article incorrect");
+
+  if(!jhShoeSizeValid(p,size))
+   throw new Error("Pointure incorrecte");
+
+  if(!Number.isInteger(quantity) || quantity < 1 || quantity > 10)
+   throw new Error("Quantite incorrecte");
+
+  const next = read();
+
+  next.push({
+   id: Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   productId: p.id,
+   name: p.name+" - "+p.id,
+   category: "shoes",
+   team: p.group,
+   model: p.name,
+   season: "",
+   kitType: "",
+   version: "",
+   supplier: "YOLO66",
+   supplierUrl: "",
+   image: p.image,
+   images: p.images,
+   size: "EU "+size,
+   sizeAudience: "",
+   quantity: quantity,
+   patches: [],
+   patchSelections: [],
+   patchTotalEur: 0,
+   personalization: "Aucune",
+   player: "",
+   customName: "",
+   customNumber: "",
+   pricePending: true,
+   availabilityPending: true
+  });
+
+  write(next);
+  showCart();
+ };
  window.JerseyHubOpenProduct=openProduct;
   // Le clic sur une fiche équipement ouvre sa fenêtre de choix (taille, patchs, personnalisation).
   document.addEventListener("click",e=>{

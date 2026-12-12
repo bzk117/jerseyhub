@@ -42,7 +42,7 @@
  const CART_KEY='jerseyhub_cart_v1';
  const getCart=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch{return []}};
  const jerseyUnitPrice=i=>{
-  if(String(i.category||'').toLowerCase()==='lego')return null;
+  if(['lego','shoes'].includes(String(i.category||'').toLowerCase()))return null;
   const hasPatch=(Array.isArray(i.patchSelections)&&i.patchSelections.length>0)||(Array.isArray(i.patches)&&i.patches.length>0);
   const hasFlocking=!!i.personalization&&i.personalization!=='Aucune';
   return (hasPatch||hasFlocking)?30:25;
@@ -56,7 +56,30 @@
    const el=document.createElement('article');el.className='account-request';
    const unitPrice=jerseyUnitPrice(i);
    el.innerHTML='<b>'+esc(i.name)+'</b><p><small>Taille : '+esc(i.size)+' · Qté : '+esc(i.quantity)+'</small>'+(i.category==='lego'?'<br><strong>Prix du LEGO : '+esc(i.priceLabel||'Prix non renseigné')+'</strong>':'<br><strong>'+unitPrice+' € / maillot · Frais de port compris</strong>')+'<br><small>Patchs : '+esc((i.patchSelections||[]).map(p=>'Emplacement '+p.slot+' : '+p.label).join(' · ')||(i.patches||[]).join(', ')||'Aucun')+'</small><br><small>Personnalisation : '+esc(i.personalization||'Aucune')+(i.player?' — '+esc(i.player):'')+(i.customName?' — '+esc(i.customName):'')+(i.customNumber?' #'+esc(i.customNumber):'')+'</small></p><button type="button" style="padding:9px 12px;background:#351919;color:#fff;border:1px solid #844;border-radius:7px">Retirer cet article</button>';
-   el.querySelector('button').onclick=()=>{const next=getCart();next.splice(n,1);localStorage.setItem(CART_KEY,JSON.stringify(next));showBasket()};
+
+    // JH_SHOES_V405
+    if(i.category==='shoes'){
+     const button=el.querySelector('button');
+     const title=document.createElement('b');
+     title.textContent=i.name;
+
+     const detail=document.createElement('p');
+     detail.textContent='Pointure : '+i.size+' - Quantite : '+i.quantity;
+
+     const notice=document.createElement('p');
+     notice.textContent='Prix et disponibilite a confirmer';
+
+     el.replaceChildren(title,detail,notice,button);
+
+     if(i.image){
+      const photo=document.createElement('img');
+      photo.src=i.image;
+      photo.alt=i.name;
+      photo.style.cssText='display:block;width:130px;height:110px;object-fit:contain;background:white;border-radius:8px;margin:8px 0';
+      el.prepend(photo);
+     }
+    }
+el.querySelector('button').onclick=()=>{const next=getCart();next.splice(n,1);localStorage.setItem(CART_KEY,JSON.stringify(next));showBasket()};
    box.append(el);
   });
   const jerseyTotal=items.reduce((sum,item)=>{const unit=jerseyUnitPrice(item);return sum+(unit===null?0:unit*(Number(item.quantity)||1))},0);
@@ -69,9 +92,10 @@
   const btn=$('validateBasket');btn.disabled=true;
   try{
    const hasLego=items.some(i=>String(i.category||'').toLowerCase()==='lego');
-   const requestPrice=hasLego?null:items.reduce((sum,item)=>sum+jerseyUnitPrice(item)*(Number(item.quantity)||1),0);
+   const hasShoes=items.some(i=>String(i.category||'').toLowerCase()==='shoes');
+   const requestPrice=(hasLego||hasShoes)?null:items.reduce((sum,item)=>sum+jerseyUnitPrice(item)*(Number(item.quantity)||1),0);
    const {data:req,error:reqErr}=await db.from('requests').insert({customer_id:user.id,customer_note:null,price_eur:requestPrice}).select('id,order_number').single();if(reqErr)throw reqErr;
-   const rows=items.map(i=>({request_id:req.id,category:i.category||'Maillot de football',team_brand:i.team||'Article JerseyHub',model:[i.model||i.name,(i.kitType?'Type : '+i.kitType:''),(i.version?'Version : '+i.version:''),(i.patches&&i.patches.length?'Patch(s): '+i.patches.join(', '):'')].filter(Boolean).join(' — '),season:i.season||null,size:i.size,quantity:Number(i.quantity)||1,customization_type:i.personalization||'Aucune',custom_name:i.player||i.customName||null,custom_number:i.customNumber||null,patch_selections:i.patchSelections||[],patch_total_eur:Number(i.patchTotalEur)||0,custom_price_eur:i.category==='lego'&&i.customPrice!==null&&i.customPrice!==undefined&&i.customPrice!==''&&Number.isFinite(Number(i.customPrice))?Number(i.customPrice):null,image_url:i.image||null}));
+   const rows=items.map(i=>({request_id:req.id,category:i.category||'Maillot de football',team_brand:i.team||'Article JerseyHub',model:[i.category==='shoes'?(i.name||i.model):(i.model||i.name),(i.kitType?'Type : '+i.kitType:''),(i.version?'Version : '+i.version:''),(i.patches&&i.patches.length?'Patch(s): '+i.patches.join(', '):'')].filter(Boolean).join(' — '),season:i.season||null,size:i.size,quantity:Number(i.quantity)||1,customization_type:i.personalization||'Aucune',custom_name:i.player||i.customName||null,custom_number:i.customNumber||null,patch_selections:i.patchSelections||[],patch_total_eur:Number(i.patchTotalEur)||0,custom_price_eur:i.category==='lego'&&i.customPrice!==null&&i.customPrice!==undefined&&i.customPrice!==''&&Number.isFinite(Number(i.customPrice))?Number(i.customPrice):null,image_url:i.image||null}));
    const {error:itemErr}=await db.from('request_items').insert(rows);if(itemErr){await db.from('requests').delete().eq('id',req.id);throw itemErr}
    localStorage.removeItem(CART_KEY);showBasket();say('Demande envoyée ! Numéro de commande : '+req.order_number+'.');await loadRequests();
   }catch(err){say('La validation a échoué : '+(err.message||'erreur'),true)}
@@ -100,7 +124,7 @@
   const box=$('requestsList');box.textContent='Chargement…';
   try{
    const isAdmin=String(user?.app_metadata?.role||'').toLowerCase()==='admin';
-   const columns='id,order_number,status,created_at,admin_approved_at,tracking_number,tracking_url,price_eur,international_shipping_eur,request_items(category,team_brand,model,size,quantity,status,customization_type,custom_name,custom_number,patch_selections,patch_total_eur,custom_price_eur)';
+   const columns='id,order_number,status,created_at,admin_approved_at,tracking_number,tracking_url,price_eur,international_shipping_eur,request_items(category,team_brand,model,size,quantity,status,customization_type,custom_name,custom_number,patch_selections,patch_total_eur,custom_price_eur,image_url)';
    const scope=query=>isAdmin?query:query.eq('customer_id',user.id);
    let {data,error}=await scope(db.from('requests').select(columns+',request_events(event_type,old_value,new_value,created_at)')).order('created_at',{ascending:false});
    // Les événements sont complémentaires : si leur relation ou leurs droits posent problème,
@@ -153,8 +177,29 @@
     item.innerHTML='<b>'+esc(i.category)+' — '+esc(i.team_brand)+'</b><br><small>'+esc(i.model||'')+' • '+esc(i.size)+' • Qté '+esc(i.quantity)+'</small>'+(i.custom_price_eur!==null&&i.custom_price_eur!==undefined?'<br><strong>Prix du LEGO : '+Number(i.custom_price_eur).toLocaleString('fr-BE',{style:'currency',currency:'EUR'})+'</strong>':'')+'<br><small>'+esc(i.customization_type||'Aucune')+' '+esc(customName)+' '+esc(customNumber)+'</small><br><small>Patchs : '+esc(patches.map(p=>'Emplacement '+p.slot+' : '+p.label).join(' · ')||'Aucun')+'</small><p><span class="account-status">'+esc(i.status||r.status)+'</span></p>';
      const isLegoItem=/lego/i.test((i.category||'')+' '+(i.team_brand||'')+' '+(i.model||''));
      item.innerHTML='<b>'+esc(i.category)+' — '+esc(i.team_brand)+'</b><br><small>'+esc(i.model||'')+' • '+esc(i.size)+' • Qté '+esc(i.quantity)+'</small>'+(i.custom_price_eur!==null&&i.custom_price_eur!==undefined?'<br><strong>Prix du LEGO : '+Number(i.custom_price_eur).toLocaleString('fr-BE',{style:'currency',currency:'EUR'})+'</strong>':'')+'<br><small>'+esc(i.customization_type||'Aucune')+' '+esc(customName)+' '+esc(customNumber)+'</small>'+(isLegoItem?'':'<br><small>Patchs : '+esc(patches.map(p=>'Emplacement '+p.slot+' : '+p.label).join(' · ')||'Aucun')+'</small>')+'<p><span class="account-status">'+esc(i.status||r.status)+'</span></p>';
-    const reorder=document.createElement('button');reorder.type='button';reorder.className='account-reorder-button';reorder.textContent='Commander à nouveau';
-    reorder.onclick=()=>{try{const key='jerseyhub_cart_v1';let cart=[];try{cart=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(cart))cart=[]}catch{}const customType=i.customization_type||'Aucune';cart.push({id:'reorder-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:i.model||i.team_brand||'Article JerseyHub',category:i.category||'Maillot de football',team:i.team_brand||'',model:i.model||'',size:i.size||'',quantity:Number(i.quantity)||1,patches:patches.map(p=>p.label).filter(Boolean),patchSelections:patches,patchTotalEur:Number(i.patch_total_eur)||0,personalization:customType,player:customType.includes('joueur')?customName:'',customName:customType.includes('personnalis')?customName:'',customNumber});localStorage.setItem(key,JSON.stringify(cart));say('Article ajouté au panier. Ouverture du panier…');location.href='index.html?openCart=1'}catch{say('Impossible de préparer la recommandation de cet article.',true)}};
+
+     if(i.category==='shoes'){
+      const title=document.createElement('b');
+      title.textContent=i.team_brand+' - '+i.model;
+
+      const detail=document.createElement('p');
+      detail.textContent='Pointure : '+i.size+' - Quantite : '+i.quantity;
+
+      const status=document.createElement('p');
+      status.textContent=i.status||r.status;
+
+      item.replaceChildren(title,detail,status);
+
+      if(i.image_url){
+       const photo=document.createElement('img');
+       photo.src=i.image_url;
+       photo.alt=i.model;
+       photo.style.cssText='display:block;width:130px;height:110px;object-fit:contain;background:white;border-radius:8px;margin:8px 0';
+       item.prepend(photo);
+      }
+     }
+const reorder=document.createElement('button');reorder.type='button';reorder.className='account-reorder-button';reorder.textContent='Commander à nouveau';
+    reorder.onclick=()=>{try{const key='jerseyhub_cart_v1';let cart=[];try{cart=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(cart))cart=[]}catch{}const customType=i.customization_type||'Aucune';cart.push({id:'reorder-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:i.model||i.team_brand||'Article JerseyHub',category:i.category||'Maillot de football',team:i.team_brand||'',model:i.model||'',image:i.image_url||null,productId:i.category==='shoes'?(String(i.model||'').match(/JH-YOLO-[0-9]+/)||[])[0]||'':'',pricePending:i.category==='shoes',availabilityPending:i.category==='shoes',size:i.size||'',quantity:Number(i.quantity)||1,patches:patches.map(p=>p.label).filter(Boolean),patchSelections:patches,patchTotalEur:Number(i.patch_total_eur)||0,personalization:customType,player:customType.includes('joueur')?customName:'',customName:customType.includes('personnalis')?customName:'',customNumber});localStorage.setItem(key,JSON.stringify(cart));say('Article ajouté au panier. Ouverture du panier…');location.href='index.html?openCart=1'}catch{say('Impossible de préparer la recommandation de cet article.',true)}};
     item.append(reorder);el.append(item);
    });box.append(el);
   });

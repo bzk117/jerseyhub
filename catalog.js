@@ -35651,7 +35651,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-46",
     "description": "Pointures EU declarees : 36-46",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 1.0 Core White",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35672,7 +35672,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 20 City Pack Bangkok",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35693,7 +35693,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 20 City Pack Osaka",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35714,7 +35714,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 20 City Pack Seoul",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35735,7 +35735,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 20 City Pack Sydney",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35756,7 +35756,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 20 City Pack Tokyo",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35777,7 +35777,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost 20 NASA Core Black",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35798,7 +35798,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost All Terrain Black Red Grey",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -35819,7 +35819,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "adidas Ultra Boost All Terrain Shock Red Yellow",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -36532,7 +36532,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-45",
     "description": "Pointures EU declarees : 39-45",
     "shoePreview": true,
-    "model": "NASA x UltraBoost 20 'Football Blue'",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -36965,7 +36965,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-45",
     "description": "Pointures EU declarees : 36-45",
     "shoePreview": true,
-    "model": "TEAKWONDO",
+    "model": "Taekwondo",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -36986,7 +36986,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48",
     "description": "Pointures EU declarees : 40-48",
     "shoePreview": true,
-    "model": "ULTRABOOST",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37007,7 +37007,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48",
     "description": "Pointures EU declarees : 40-48",
     "shoePreview": true,
-    "model": "ULTRABOOST",
+    "model": "Ultra Boost",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37028,7 +37028,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40.5-47.5",
     "description": "Pointures EU declarees : 40.5-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37049,7 +37049,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-47.5",
     "description": "Pointures EU declarees : 40-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37070,7 +37070,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "42-47.5",
     "description": "Pointures EU declarees : 42-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37091,7 +37091,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-44",
     "description": "Pointures EU declarees : 36-44",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37112,7 +37112,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-47.5",
     "description": "Pointures EU declarees : 40-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37133,7 +37133,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-47.5",
     "description": "Pointures EU declarees : 40-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37154,7 +37154,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37175,7 +37175,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-47.5",
     "description": "Pointures EU declarees : 40-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37196,7 +37196,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37217,7 +37217,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37238,7 +37238,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37259,7 +37259,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37280,7 +37280,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37301,7 +37301,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37322,7 +37322,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37343,7 +37343,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37364,7 +37364,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37385,7 +37385,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-46",
     "description": "Pointures EU declarees : 36-46",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37406,7 +37406,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-46",
     "description": "Pointures EU declarees : 36-46",
     "shoePreview": true,
-    "model": "J1",
+    "model": "Jordan 1",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37427,7 +37427,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "J11",
+    "model": "Jordan 11",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37448,7 +37448,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "J4",
+    "model": "Jordan 4",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37469,7 +37469,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "J4",
+    "model": "Jordan 4",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37490,7 +37490,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-47.5",
     "description": "Pointures EU declarees : 40-47.5",
     "shoePreview": true,
-    "model": "J4",
+    "model": "Jordan 4",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37511,7 +37511,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "J5",
+    "model": "Jordan 5",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37532,7 +37532,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "J5",
+    "model": "Jordan 5",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37553,7 +37553,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47",
     "description": "Pointures EU declarees : 36-47",
     "shoePreview": true,
-    "model": "J5",
+    "model": "Jordan 5",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37574,7 +37574,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48",
     "description": "Pointures EU declarees : 40-48",
     "shoePreview": true,
-    "model": "J6",
+    "model": "Jordan 6",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37595,7 +37595,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48",
     "description": "Pointures EU declarees : 40-48",
     "shoePreview": true,
-    "model": "J6",
+    "model": "Jordan 6",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37614,7 +37614,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48",
     "description": "Pointures EU declarees : 40-48",
     "shoePreview": true,
-    "model": "J6",
+    "model": "Jordan 6",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37635,7 +37635,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-45",
     "description": "Pointures EU declarees : 36-45",
     "shoePreview": true,
-    "model": "J7",
+    "model": "Jordan 7",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37656,7 +37656,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-45",
     "description": "Pointures EU declarees : 36-45",
     "shoePreview": true,
-    "model": "J8",
+    "model": "Jordan 8",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -37677,7 +37677,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "J9",
+    "model": "Jordan 9",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43424,7 +43424,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-46",
     "description": "Pointures EU declarees : 36-46",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43444,7 +43444,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-46",
     "description": "Pointures EU declarees : 36-46",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43461,7 +43461,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-46",
     "description": "Pointures EU declarees : 36-46",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43475,14 +43475,12 @@ const JH_SHOE_PRODUCTS = [
     "images": [
       "https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/NIKE/AIR_MAX/VARIANTE_263876187/photo_01.webp",
       "https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/NIKE/AIR_MAX/VARIANTE_263876187/photo_02.webp",
-      "https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/NIKE/AIR_MAX/VARIANTE_263876187/photo_03.webp",
-      "https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/NIKE/AIR_MAX/VARIANTE_263876187/photo_04.webp",
-      "https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/NIKE/AIR_MAX/VARIANTE_263876187/photo_05.webp"
+      "https://pub-d179500225b14dffa9e52c4dabab121a.r2.dev/CHAUSSURES/NIKE/AIR_MAX/VARIANTE_263876187/photo_03.webp"
     ],
     "declaredSizes": "EU 36; EU 36.5; EU 37.5; EU 38; EU 38.5; EU 39; EU 40; EU 40.5; EU 41; EU 42; EU 42.5; EU 43; EU 44; EU 44.5; EU 45; EU 45.5; EU 46; EU 47; EU 47.5; EU 48.5; EU 49.5",
     "description": "Pointures EU declarees : EU 36; EU 36.5; EU 37.5; EU 38; EU 38.5; EU 39; EU 40; EU 40.5; EU 41; EU 42; EU 42.5; EU 43; EU 44; EU 44.5; EU 45; EU 45.5; EU 46; EU 47; EU 47.5; EU 48.5; EU 49.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43501,7 +43499,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43521,7 +43519,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43542,7 +43540,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-48.5",
     "description": "Pointures EU declarees : 36-48.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43563,7 +43561,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-48.5",
     "description": "Pointures EU declarees : 36-48.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43584,7 +43582,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "39-47.5",
     "description": "Pointures EU declarees : 39-47.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43605,7 +43603,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-48.5",
     "description": "Pointures EU declarees : 36-48.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43626,7 +43624,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43647,7 +43645,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-47.5",
     "description": "Pointures EU declarees : 36-47.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43668,7 +43666,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-48.5",
     "description": "Pointures EU declarees : 40-48.5",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Plus TN",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -43689,7 +43687,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-45",
     "description": "Pointures EU declarees : 36-45",
     "shoePreview": true,
-    "model": "AIR MAX",
+    "model": "Air Max Metro",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -44103,7 +44101,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "36-45",
     "description": "Pointures EU declarees : 36-45",
     "shoePreview": true,
-    "model": "SHOX",
+    "model": "Shox BB4",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -44124,7 +44122,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SHOX",
+    "model": "Shox",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -44145,7 +44143,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SHOX",
+    "model": "Shox BB4",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -44166,7 +44164,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SHOX",
+    "model": "Shox BB4",
     "pricePending": true,
     "availabilityPending": true
   },
@@ -44187,7 +44185,7 @@ const JH_SHOE_PRODUCTS = [
     "declaredSizes": "40-46",
     "description": "Pointures EU declarees : 40-46",
     "shoePreview": true,
-    "model": "SHOX",
+    "model": "Shox",
     "pricePending": true,
     "availabilityPending": true
   },

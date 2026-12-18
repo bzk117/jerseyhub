@@ -62,6 +62,7 @@ const CLUB_LEAGUES = [
   {name:"Italie",items:["Serie A"]},
   {name:"Pays-Bas",items:["Eredivisie"]},
   {name:"Portugal",items:["Liga Portugal"]},
+  {name:"Turquie",items:["Süper Lig"]},
   {name:"Chili",items:["Primera División de Chile"]},
   {name:"Autres championnats",items:["Belgique"]}
 ];
@@ -35577,7 +35578,7 @@ const SPORT_TEAM_GROUPS = {
 
 const CLUB_TEAM_GROUPS = {
   "Premier League": ["Arsenal","Aston Villa","Bournemouth","Brentford","Brighton","Chelsea","Crystal Palace","Everton","Fulham","Leeds United","Leicester City","Liverpool","Manchester City","Manchester United","Newcastle","Nottingham Forest","Tottenham","West Ham United","Wolves"],
-  "Bundesliga": ["1. FC Union Berlin","Augsburg","Bayern Munchen","Borussia Monchengladbach","Dortmund","Frankfurt","Leverkusen","RB LEIPZIG","St. Pauli","VfB Stuttgarts","VfL Wolfsburg","Werder Bremen"],
+  "Bundesliga": ["1. FC Union Berlin","Augsburg","Bayern Munchen","Borussia Monchengladbach","Dortmund","Frankfurt","Leverkusen","RB LEIPZIG","Schalke 04","St. Pauli","VfB Stuttgarts","VfL Wolfsburg","Werder Bremen"],
   "Saudi Pro League": ["Al Ahli","Al-Hilal","Al-Ittihad","Al-Nassr"],
   "Liga Profesional Argentina": ["Boca Juniors","River Plate"],
   "Campeonato Brasileiro Série A": ["atletico-mineiro","Corinthians","cruzeiro","Flamengo","Palmeiras","santos","sao paulo"],
@@ -35589,6 +35590,7 @@ const CLUB_TEAM_GROUPS = {
   "Serie A": ["AC Milan","AS Roma","Atalanta","Bologna","Cagliari","Fiorentina","Genoa","Hellas Verona","Inter Milan","Juventus","Lazio","Lecce","Monza","Napoli","Parma","Udinese","Venice"],
   "Eredivisie": ["AFC Ajax","Feyenoord","PSV Eindhoven"],
   "Liga Portugal": ["Benfica","FC Porto","Sporting CP"],
+  "Süper Lig": ["Fenerbahçe"],
   "Belgique": ["Standard de Liège","Cercle de Bruges","Anderlecht"],
   "Primera División de Chile": ["University of Chile"]
 };

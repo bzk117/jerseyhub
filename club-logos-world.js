@@ -9,6 +9,9 @@ window.JH_CLUB_LEAGUE_LOGOS = Object.assign(window.JH_CLUB_LEAGUE_LOGOS || {}, {
   "Frankfurt": { src: "https://assets.football-logos.cc/logos/germany/256x256/eintracht-frankfurt.a8244b07.png", alt: "Écusson Eintracht Frankfurt" },
   "Leverkusen": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/TSV%20Bayer%2004%20Leverkusen%20logo%20%28striped%29.svg", alt: "Écusson Bayer Leverkusen" },
   "RB LEIPZIG": { src: "https://assets.football-logos.cc/logos/germany/256x256/rb-leipzig.9d65faeb.png", alt: "Écusson RB Leipzig" },
+  "Schalke 04": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/FC%20Schalke%2004%20Logo.svg", alt: "Écusson Schalke 04" },
+  // Source écusson Fenerbahçe : https://football-logos.cc/turkey/fenerbahce/
+  "Fenerbahçe": { src: "https://assets.football-logos.cc/logos/turkey/1500x1500/fenerbahce.865697ea.png", alt: "Écusson Fenerbahçe" },
   "St. Pauli": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/FC%20St%20Pauli%20logo.jpg", alt: "Écusson FC St. Pauli" },
   "VfB Stuttgarts": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/VfB%20Stuttgart%201893%20Logo.svg", alt: "Écusson VfB Stuttgart" },
   "VfL Wolfsburg": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/VfL%20Wolfsburg%20logo.svg", alt: "Écusson VfL Wolfsburg" },

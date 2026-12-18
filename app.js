@@ -284,9 +284,12 @@ function isReadyForCatalog(p){
   (typeof p.supplierUrl === "string" && /^https?:\/\/([a-z0-9-]+\.)?vivi-jersey\.com\//i.test(p.supplierUrl)) ||
   (typeof p.assetSource === "string" && p.assetSource.startsWith("Vivi Jersey archive filename"))
  );
+ // Le nouveau domaine Vivi est confirmé pour le lot 2027-28 uniquement.
+ const vivi202728SourceOk = p.vivi202728 === true && p.category === "clubs" && p.supplier === "Vivi Jersey" &&
+  typeof p.supplierUrl === "string" && /^https:\/\/vivishopjersey\.com\/products\//i.test(p.supplierUrl);
  const hklfpSourceOk = p.supplier === "HKLFP" && typeof p.supplierUrl === "string" &&
   /^https?:\/\/(www\.)?hklfp\.com\//i.test(p.supplierUrl);
- return nbaImportOk || (p.supplierVerified === true && (viviSourceOk || hklfpSourceOk) && imageOk && sizesOk && nameOk);
+ return nbaImportOk || (p.supplierVerified === true && (viviSourceOk || vivi202728SourceOk || hklfpSourceOk) && imageOk && sizesOk && nameOk);
 }
 const CATALOG_PAGE_SIZE=18;
 let catalogPage=1,catalogPageItems=[],catalogPagePrefix=[],catalogPageHistory=[];
@@ -868,7 +871,8 @@ async function openGroup(kind,name){
    // Les images R2 sans fiche fournisseur/taille restent consultables, mais ne
    // doivent jamais ouvrir une fenêtre d'achat avec un sélecteur vide.
    const fallbackProduct = !purchasable.length && !archive.length ? [{name:"Maillot "+name,category:"clubs",group:name,team:name,sizes:[...(window.JH_CLUB_DEFAULT_SIZES||["S","M","L","XL","XXL","3XL","4XL"])],sizeAudience:"adult",description:"Fiche de commande simplifiée pour "+name+". Grille de tailles commune reprise des fiches Standard, Anderlecht et Bruges. La disponibilité finale de la taille sera confirmée lors du traitement de la commande."}] : [];
-    const all=[...purchasable,...archive,...fallbackProduct];
+    const viviReferences=new Set(purchasable.filter(p=>p.vivi202728===true).map(p=>String(p.reference)));
+    const all=[...purchasable,...archive.filter(p=>!viviReferences.has(String(p.reference))),...fallbackProduct];
    renderPagedProducts(all);
    if(!all.length){showConstructionState("Catalogue en construction","Les photos et les fiches de ce club seront affichées dès qu’elles seront prêtes.");}
     $("#resultCount").textContent=all.length?(all.length+" maillot(s) sélectionnable(s) · disponibilité confirmée lors du traitement"):"";
@@ -1057,7 +1061,7 @@ dialog.querySelector("#jh-continue").onclick=close;
   const clubSizeControl='<select id="jh-size" required '+(!sizes.length?'disabled':'')+'><option value="">Sélectionnez une taille</option>'+sizeOptions+'</select>';
   const productSportCodes=[p.sport,p.league].filter(Boolean).map(value=>String(value).toUpperCase().replace(/[^A-Z0-9]/g,""));
   const isPreFlocked=productSportCodes.some(value=>["NFL","MLB","NHL","NATIONALFOOTBALLLEAGUE","MAJORLEAGUEBASEBALL","NATIONALHOCKEYLEAGUE"].includes(value));
-  const personalizationAllowed=!isPreFlocked;
+  const personalizationAllowed=!isPreFlocked && !(p.vivi202728===true && p.personalizationAllowed===false);
   // Les patchs sont proposés uniquement sur les maillots des équipes nationales.
   // On privilégie les options configurées pour l'équipe/le modèle ; à défaut,
   // on rétablit la bibliothèque visuelle historique des patchs nationaux.
@@ -1120,7 +1124,7 @@ dialog.querySelector("#jh-continue").onclick=close;
   const personalizationOptions=personalizationAllowed?'<option value="Nom et numéro du joueur">Joueur de l’effectif actuel</option>'+(isNBA?'<option value="Nom et numéro d’une légende">Légende / joueur historique</option>':"")+'<option value="Nom et numéro personnalisés">Personnalisation manuelle</option>':"";
   const personalizationNotice=isClub&&!personalizationAllowed?'<p class="jh-player-note">La personnalisation nom/numéro n’est pas encore confirmée pour ce modèle.</p>':"";
   const productMeta=[p.season,p.kitType,p.version].filter(Boolean).map(esc).join(" · ");
-  const personalizationMarkup=personalizationAllowed?'<section class="jh-options-block"><h3>3. Personnalisation</h3>'+personalizationNotice+'<label for="jh-person">Nom et numéro</label><select id="jh-person"><option value="Aucune">Aucune personnalisation</option>'+personalizationOptions+'</select><div id="jh-player-fields"></div></section>':'<p class="jh-player-note">Flocage d’origine inclus sur ce maillot : aucune sélection de joueur ou de numéro n’est nécessaire.</p><select id="jh-person" hidden><option value="Aucune" selected>Aucune personnalisation</option></select><div id="jh-player-fields" hidden></div>';
+  const personalizationMarkup=personalizationAllowed?'<section class="jh-options-block"><h3>3. Personnalisation</h3>'+personalizationNotice+'<label for="jh-person">Nom et numéro</label><select id="jh-person"><option value="Aucune">Aucune personnalisation</option>'+personalizationOptions+'</select><div id="jh-player-fields"></div></section>':'<p class="jh-player-note">'+(p.vivi202728===true?'Personnalisation non confirmée pour ce modèle.':'Flocage d’origine inclus sur ce maillot : aucune sélection de joueur ou de numéro n’est nécessaire.')+'</p><select id="jh-person" hidden><option value="Aucune" selected>Aucune personnalisation</option></select><div id="jh-player-fields" hidden></div>';
   open('<h2>'+esc(p.name)+'</h2>'+productVisual+(productMeta?'<p class="jh-option-summary">'+productMeta+'</p>':"")+'<p style="color:#bbb">'+esc(p.description||"Choisissez les options de votre article.")+"</p>"+stockNotice+'<section class="jh-options-block"><h3>1. Choisir la taille</h3>'+sizeAudienceMarkup+sizeSummary+'<label for="jh-size">Taille *</label>'+clubSizeControl+'</section>'+patchSlotsMarkup+personalizationMarkup+(p.league==="NBA"?"":'<div class="jh-options-block" id="jh-price-preview"><h3>Prix du maillot</h3><p class="jh-option-summary" id="jh-price-preview-value">25 € — frais de port compris</p></div>')+'<div class="jh-actions"><button class="jh-secondary" id="jh-cancel">Annuler</button><button class="jh-primary" id="jh-add">Ajouter à ma commande</button></div>');
   const sizeAudienceSelect=dialog.querySelector("#jh-size-audience");
   if(sizeAudienceSelect)sizeAudienceSelect.onchange=()=>{

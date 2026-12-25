@@ -285,7 +285,7 @@ function isReadyForCatalog(p){
   (typeof p.assetSource === "string" && p.assetSource.startsWith("Vivi Jersey archive filename"))
  );
  // Le nouveau domaine Vivi est confirmé pour le lot 2027-28 uniquement.
- const vivi202728SourceOk = p.vivi202728 === true && p.category === "clubs" && p.supplier === "Vivi Jersey" &&
+ const vivi202728SourceOk = p.vivi202728 === true && (p.category === "clubs" || (p.category === "national" && p.season === "2027-28")) && p.supplier === "Vivi Jersey" &&
   typeof p.supplierUrl === "string" && /^https:\/\/vivishopjersey\.com\/products\//i.test(p.supplierUrl);
  const hklfpSourceOk = p.supplier === "HKLFP" && typeof p.supplierUrl === "string" &&
   /^https?:\/\/(www\.)?hklfp\.com\//i.test(p.supplierUrl);
